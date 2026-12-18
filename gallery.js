@@ -4,6 +4,7 @@ const imageLink = viewer.querySelector('.image-link');
 const shareButton = viewer.querySelector('.viewer-share');
 const shareStatus = viewer.querySelector('.share-status');
 const shareLink = viewer.querySelector('.share-link');
+const navigation = viewer.querySelector('.viewer-navigation');
 const ordered = [...works].sort((a, b) =>
   (b.date || '').localeCompare(a.date || '') || (Number(b.number) || 0) - (Number(a.number) || 0)
 );
@@ -18,6 +19,7 @@ function workId(work) {
 }
 
 async function showWork(work) {
+  const wasOpen = viewer.open;
   const image = new Image();
   pendingImage = image;
   image.alt = work.alt;
@@ -27,10 +29,12 @@ async function showWork(work) {
   await image.decode().catch(() => {
     image.alt = '作品画像を読み込めませんでした。';
   });
-  if (pendingImage !== image || document.querySelector('dialog[open]')) return;
+  if (pendingImage !== image || (wasOpen && !viewer.open)) return;
+  if (!viewer.open && document.querySelector('dialog[open]')) return;
 
   viewer.querySelector('img').replaceWith(image);
   currentWork = work;
+  navigation.hidden = ordered.length < 2 || !ordered.includes(work);
   shareStatus.textContent = '';
   shareLink.hidden = true;
   viewer.setAttribute('aria-label', work.title);
@@ -41,8 +45,23 @@ async function showWork(work) {
   } else {
     imageLink.removeAttribute('href');
   }
-  viewer.showModal();
+  if (!viewer.open) viewer.showModal();
 }
+
+function stepThroughWorks(offset) {
+  if (navigation.hidden) return;
+  const index = (ordered.indexOf(currentWork) + offset + ordered.length) % ordered.length;
+  showWork(ordered[index]);
+}
+
+navigation.querySelector('.viewer-previous').onclick = () => stepThroughWorks(-1);
+navigation.querySelector('.viewer-next').onclick = () => stepThroughWorks(1);
+viewer.addEventListener('keydown', event => {
+  if (navigation.hidden || event.target === shareLink || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+  event.preventDefault();
+  stepThroughWorks(event.key === 'ArrowLeft' ? -1 : 1);
+});
 
 shareButton.onclick = async () => {
   if (isLocalFile) {

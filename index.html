@@ -55,8 +55,12 @@
     <form method="dialog"><button aria-label="閉じる">×</button></form>
     <img alt="">
     <div class="viewer-details">
-      <h2></h2>
+      <h2 aria-live="polite"></h2>
       <div class="viewer-actions">
+        <div class="viewer-navigation" role="group" aria-label="作品の切り替え" hidden>
+          <button class="viewer-previous" type="button"><span aria-hidden="true">‹</span> 前へ</button>
+          <button class="viewer-next" type="button">次へ <span aria-hidden="true">›</span></button>
+        </div>
         <a class="image-link" target="_blank" rel="noopener" hidden>画像を開く</a>
         <button class="viewer-share" type="button">シェア</button>
       </div>

@@ -39,7 +39,8 @@ body:has(dialog[open]) { overflow:hidden }
 #viewer h2 { max-width:95vw; text-align:center; font-size:16px; padding:16px; font-weight:400 }
 .viewer-details { text-align:center }
 .viewer-actions { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; padding:0 12px 12px }
-.image-link:not([hidden]), .viewer-share {
+.viewer-navigation:not([hidden]) { display:flex; gap:8px }
+.image-link:not([hidden]), .viewer-share, .viewer-navigation button {
   display:inline-flex;
   align-items:center;
   min-height:44px;
@@ -48,7 +49,7 @@ body:has(dialog[open]) { overflow:hidden }
   border-radius:6px;
   font:14px "Yu Gothic",sans-serif;
 }
-.image-link:hover, .viewer-share:hover { background:#ffffff12 }
+.image-link:hover, .viewer-share:hover, .viewer-navigation button:hover { background:#ffffff12 }
 .share-status:not(:empty) { max-width:none; padding:0 12px 10px; font-size:13px }
 .share-link { width:calc(100% - 24px); margin:0 12px 12px }
 .banner { width:100%; margin-bottom:24px }
