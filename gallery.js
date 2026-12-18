@@ -15,7 +15,7 @@ let pendingImage;
 let currentWork;
 
 function workId(work) {
-  return work.image.split('/').pop().replace(/\.[^.]+$/, '');
+  return work.date || work.image.split('/').pop().replace(/\.[^.]+$/, '');
 }
 
 async function showWork(work) {
