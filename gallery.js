@@ -8,22 +8,53 @@ const ordered = [...works].sort((a, b) =>
 
 let pendingImage;
 let currentWork;
+const preparedImages = new Map();
 
 function workId(work) {
   return work.date || work.image.split('/').pop().replace(/\.[^.]+$/, '');
 }
 
+function prepareImage(work, priority) {
+  const prepared = preparedImages.get(work);
+  if (prepared) {
+    if (priority === 'high') prepared.image.fetchPriority = 'high';
+    return prepared;
+  }
+
+  const image = new Image();
+  image.alt = work.alt;
+  image.fetchPriority = priority;
+  image.src = work.image;
+  const entry = { image, ready: image.decode().catch(() => {
+    image.alt = '作品画像を読み込めませんでした。';
+    if (preparedImages.get(work) === entry) preparedImages.delete(work);
+  }) };
+  preparedImages.set(work, entry);
+  return entry;
+}
+
+function adjacentWork(work, offset) {
+  const index = ordered.indexOf(work);
+  if (index < 0 || ordered.length < 2) return null;
+  return ordered[(index + offset + ordered.length) % ordered.length];
+}
+
+function prepareAdjacent(work) {
+  const neighbors = [adjacentWork(work, -1), adjacentWork(work, 1)].filter(Boolean);
+  for (const cached of preparedImages.keys()) {
+    if (cached !== work && !neighbors.includes(cached)) preparedImages.delete(cached);
+  }
+  for (const neighbor of neighbors) prepareImage(neighbor, 'low');
+}
+
 async function showWork(work) {
   const wasOpen = viewer.open;
-  const image = new Image();
+  const { image, ready } = prepareImage(work, 'high');
   pendingImage = image;
-  image.alt = work.alt;
-  image.src = work.image;
+  prepareAdjacent(work);
 
-  // Keep the gallery visible until the selected image is ready to paint.
-  await image.decode().catch(() => {
-    image.alt = '作品画像を読み込めませんでした。';
-  });
+  // Keep the current image visible until the selected image is ready to paint.
+  await ready;
   if (pendingImage !== image || (wasOpen && !viewer.open)) return;
   if (!viewer.open && document.querySelector('dialog[open]')) return;
 
@@ -37,9 +68,8 @@ async function showWork(work) {
 }
 
 function stepThroughWorks(offset) {
-  if (navigation.hidden) return;
-  const index = (ordered.indexOf(currentWork) + offset + ordered.length) % ordered.length;
-  showWork(ordered[index]);
+  const work = adjacentWork(currentWork, offset);
+  if (work) showWork(work);
 }
 
 navigation.querySelector('.viewer-previous').onclick = () => stepThroughWorks(-1);
