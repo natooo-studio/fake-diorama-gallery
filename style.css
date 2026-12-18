@@ -13,8 +13,7 @@ nav button { border-bottom:1px solid #fff8eb80; padding:6px 0 }
 p { line-height:2.1; letter-spacing:.055em; color:#e1ded7; max-width:21em; font-size:clamp(15px,1.15vw,19px); text-wrap:pretty }
 dialog { background:#101720; color:inherit; border:0; padding:0; max-width:100vw; max-height:100dvh }
 dialog::backdrop { background:#05080df5 }
-dialog form button { position:absolute; top:12px; right:12px; background:#090e18aa; border-radius:50%; width:44px; height:44px; font:28px Arial }
-#viewer img { display:block; max-width:100vw; max-height:100dvh }
+dialog form button { position:absolute; z-index:2; top:12px; right:12px; background:#090e18cc; border-radius:50%; width:44px; height:44px; font:28px Arial }
 #about, #image-use { width:min(92vw,520px); padding:50px min(7vw,50px) }
 #about p, #image-use p { margin-top:1.25em }
 body:has(dialog[open]) { overflow:hidden }
@@ -35,23 +34,38 @@ body:has(dialog[open]) { overflow:hidden }
 #archive span { display:block; color:var(--gold); font:13px Georgia,serif; letter-spacing:.1em; margin-bottom:8px }
 #archive img { transition:filter .25s }
 #archive button:hover img { filter:brightness(1.1) }
-#viewer img { max-height:calc(100dvh - 145px); margin:auto }
-#viewer h2 { max-width:95vw; text-align:center; font-size:16px; padding:16px; font-weight:400 }
-.viewer-details { text-align:center }
-.viewer-actions { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; padding:0 12px 12px }
-.viewer-navigation:not([hidden]) { display:flex; gap:8px }
-.image-link:not([hidden]), .viewer-share, .viewer-navigation button {
-  display:inline-flex;
+#viewer h2 { max-width:95vw; margin-inline:auto; text-align:center; font-size:16px; padding:16px; font-weight:400 }
+.viewer-stage { position:relative; width:fit-content; max-width:100%; margin-inline:auto }
+.image-link { display:block; cursor:zoom-in }
+.image-link:focus-visible { outline-offset:-3px }
+#viewer img { display:block; max-width:100%; max-height:calc(100dvh - 86px); object-fit:contain }
+.viewer-navigation:not([hidden]) {
+  position:absolute;
+  inset:0 8px;
+  display:flex;
   align-items:center;
-  min-height:44px;
-  padding:8px 16px;
-  border:1px solid var(--gold);
-  border-radius:6px;
-  font:14px "Yu Gothic",sans-serif;
+  justify-content:space-between;
+  pointer-events:none;
 }
-.image-link:hover, .viewer-share:hover, .viewer-navigation button:hover { background:#ffffff12 }
-.share-status:not(:empty) { max-width:none; padding:0 12px 10px; font-size:13px }
-.share-link { width:calc(100% - 24px); margin:0 12px 12px }
+.viewer-navigation button {
+  display:grid;
+  place-items:center;
+  width:44px;
+  height:44px;
+  border-radius:50%;
+  background:#090e18cc;
+  pointer-events:auto;
+}
+.viewer-navigation button:hover { background:#090e18 }
+.viewer-navigation button::before {
+  content:"";
+  width:9px;
+  height:9px;
+  border-right:2px solid currentColor;
+  border-bottom:2px solid currentColor;
+}
+.viewer-previous::before { transform:translateX(2px) rotate(135deg) }
+.viewer-next::before { transform:translateX(-2px) rotate(-45deg) }
 .banner { width:100%; margin-bottom:24px }
 @media(max-width:1020px) {
   #archive div { grid-template-columns:repeat(3,minmax(0,1fr)) }

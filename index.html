@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" href="./icon.png"><title>偽ジオラマ作家｜作品集</title>
-  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./style.css?v=viewer">
   <script src="./works.js?v=portrait" defer></script>
-  <script src="./gallery.js?v=portrait" defer></script>
+  <script src="./gallery.js?v=viewer" defer></script>
 </head>
 <body>
   <header>
@@ -55,20 +55,14 @@
   </dialog>
   <dialog id="viewer" aria-label="作品全体">
     <form method="dialog"><button aria-label="閉じる">×</button></form>
-    <img alt="">
-    <div class="viewer-details">
-      <h2 aria-live="polite"></h2>
-      <div class="viewer-actions">
-        <div class="viewer-navigation" role="group" aria-label="作品の切り替え" hidden>
-          <button class="viewer-previous" type="button"><span aria-hidden="true">‹</span> 前へ</button>
-          <button class="viewer-next" type="button">次へ <span aria-hidden="true">›</span></button>
-        </div>
-        <a class="image-link" target="_blank" rel="noopener" hidden>画像を開く</a>
-        <button class="viewer-share" type="button">シェア</button>
+    <div class="viewer-stage">
+      <a class="image-link" target="_blank" rel="noopener" aria-label="画像を別タブで開く"><img alt=""></a>
+      <div class="viewer-navigation" role="group" aria-label="作品の切り替え" hidden>
+        <button class="viewer-previous" type="button" aria-label="前の作品"></button>
+        <button class="viewer-next" type="button" aria-label="次の作品"></button>
       </div>
-      <p class="share-status" role="status"></p>
-      <input class="share-link" aria-label="作品の共有リンク" readonly hidden>
     </div>
+    <h2 aria-live="polite"></h2>
   </dialog>
 </body>
 </html>
