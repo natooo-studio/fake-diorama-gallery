@@ -71,8 +71,8 @@ const works = [
     "number": "08",
     "title": "野生のピザをレッカー車で牽引する。",
     "alt": "チーズが伸びるピザを牽引するレッカー車",
-    "image": "./works/2026-12-08-portrait.webp",
-    "thumbnail": "./works/2026-12-08-portrait-small.webp"
+    "image": "./works/2026-12-08-portrait.webp?v=1k",
+    "thumbnail": "./works/2026-12-08-portrait-small.webp?v=1k"
   },
   {
     "date": "2026-12-07",
