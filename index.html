@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="./icon.png"><title>偽ジオラマ作家｜作品集</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./works.js" defer></script>
+  <script src="./gallery.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1><img src="./icon.png" alt="">偽ジオラマ作家</h1>
+    <nav>
+      <a href="#archive" hidden>作品一覧</a>
+      <button id="about-button">この世界について</button>
+    </nav>
+  </header>
+  <main>
+    <section class="hero" aria-label="トップ展示">
+      <div class="latest-heading">
+        <p class="latest-label">今日の1枚</p>
+        <time hidden></time>
+        <h2></h2>
+        <button class="latest-expand" type="button">作品全体を見る</button>
+      </div>
+      <div class="latest-photo"><img alt=""></div>
+    </section>
+    <section id="archive" hidden><h2>作品一覧</h2><div></div></section>
+  </main>
+  <footer>
+    <button class="cake-photo" type="button" aria-label="ケーキの現場を拡大">
+      <img src="./cake.webp" width="5504" height="3072" loading="lazy" alt="苺のケーキを囲む足場の下で、ショベルカーがスポンジを掘り出し、ダンプに積み込んでいる">
+    </button>
+    <div class="footer-info">
+      <small>© 2026 偽ジオラマ作家. All rights reserved.</small>
+      <button id="image-use-button" type="button">画像の利用について</button>
+    </div>
+  </footer>
+  <dialog id="image-use" aria-labelledby="image-use-heading">
+    <form method="dialog"><button aria-label="閉じる">×</button></form>
+    <h2 id="image-use-heading">画像の利用について</h2>
+    <p>作品画像は、個人でお楽しみいただけます。画像ファイルの再配布や販売はご遠慮ください。</p>
+  </dialog>
+  <dialog id="about" aria-labelledby="intro">
+    <form method="dialog"><button aria-label="閉じる">×</button></form>
+    <img src="./note.webp" alt="" class="banner"><h2 id="intro">この世界について</h2>
+    <p>料理 × ミニチュア × AI = 偽ジオラマ</p>
+    <p>🍟 ポテトを運ぶフォークリフト<br>
+       🍕 ピザを引っ張るレッカー車</p>
+    <p>AIを使って「存在しないジオラマ」を作っています。野生の巨大な食べ物に挑む小さなフィギュアたちの日常をお楽しみください。</p>
+    <p>※この世界はフィクションです（たぶん）</p>
+  </dialog>
+  <dialog id="viewer" aria-label="作品全体">
+    <form method="dialog"><button aria-label="閉じる">×</button></form>
+    <img alt="">
+    <div class="viewer-details">
+      <h2></h2>
+      <div class="viewer-actions">
+        <a class="image-link" target="_blank" rel="noopener" hidden>画像を開く</a>
+        <button class="viewer-share" type="button">シェア</button>
+      </div>
+      <p class="share-status" role="status"></p>
+      <input class="share-link" aria-label="作品の共有リンク" readonly hidden>
+    </div>
+  </dialog>
+</body>
+</html>
+
+
