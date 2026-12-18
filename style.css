@@ -82,13 +82,24 @@ body:has(dialog[open]) { overflow:hidden }
              linear-gradient(180deg,#0b101780 0%,transparent 22%,transparent 85%,#0b10176b 100%);
 }
 .latest-heading { width:49%; padding:112px 0 80px 8vw }
-.latest-label {
+.latest-meta {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  gap:4px 16px;
   margin-bottom:16px;
+}
+.latest-label {
   color:var(--gold);
   font:500 14px "Yu Gothic", sans-serif;
-  letter-spacing:.14em;
+  letter-spacing:.1em;
 }
-.latest-heading time { color:var(--gold); font:14px Georgia,serif; letter-spacing:.16em }
+.latest-meta time {
+  color:#cec6b9;
+  font:12px "Yu Gothic", sans-serif;
+  font-variant-numeric:tabular-nums;
+  letter-spacing:.07em;
+}
 .latest-heading h2 {
   max-width:12em;
   margin:0 0 20px;
@@ -98,7 +109,6 @@ body:has(dialog[open]) { overflow:hidden }
   letter-spacing:.04em;
   text-wrap:pretty;
 }
-.latest-heading time:not([hidden]) + h2 { margin-top:20px }
 .latest-expand {
   margin-top:28px;
   border:1px solid #dbba88aa;
@@ -130,7 +140,7 @@ body:has(dialog[open]) { overflow:hidden }
     background:linear-gradient(180deg,#0b101788,transparent 18%,transparent 35%,#0b1017e8 80%,#0b1017);
   }
   .latest-heading { width:100%; padding:0 6vw 66px }
-  .latest-label { margin-bottom:10px }
+  .latest-meta { margin-bottom:10px }
   .latest-heading h2 { font-size:clamp(25px,7vw,38px); margin-bottom:10px }
   .latest-expand { margin-top:15px; padding:10px 16px }
   .cake-photo img { aspect-ratio:5504 / 3072 }

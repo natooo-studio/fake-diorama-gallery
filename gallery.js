@@ -100,7 +100,7 @@ document.querySelector('.latest-expand').onclick = () => showWork(latest);
 if (latest.date) {
   const date = document.querySelector('.latest-heading time');
   date.dateTime = latest.date;
-  date.textContent = latest.date.replaceAll('-', ' . ');
+  date.textContent = latest.date.replaceAll('-', '.');
   date.hidden = false;
 }
 
