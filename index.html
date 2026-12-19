@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" href="./icon.png"><title>偽ジオラマ作家｜作品集</title>
+  <link rel="icon" href="./icon.png"><title>偽ジオラマ｜作品集</title>
   <link rel="stylesheet" href="./style.css?v=viewer">
-  <script src="./works.js?v=2026-12-19" defer></script>
-  <script src="./gallery.js?v=preload" defer></script>
+  <script src="./works.js?v=2026-12-19-preview" defer></script>
+  <script src="./gallery.js?v=previews" defer></script>
 </head>
 <body>
   <header>
-    <h1><img src="./icon.png" alt="">偽ジオラマ作家</h1>
+    <h1><img src="./icon.png" alt="">偽ジオラマ</h1>
     <nav>
       <a href="#archive" hidden>作品一覧</a>
       <button id="about-button">この世界について</button>
@@ -26,16 +26,16 @@
         <h2></h2>
         <button class="latest-expand" type="button">作品全体を見る</button>
       </div>
-      <div class="latest-photo"><img alt=""></div>
+      <div class="latest-photo"><img alt="" fetchpriority="high"></div>
     </section>
     <section id="archive" hidden><h2>作品一覧</h2><div></div></section>
   </main>
   <footer>
     <button class="cake-photo" type="button" aria-label="ケーキの現場を拡大">
-      <img src="./cake.webp" width="5504" height="3072" loading="lazy" alt="苺のケーキを囲む足場の下で、ショベルカーがスポンジを掘り出し、ダンプに積み込んでいる">
+      <img src="./cake-preview.webp" width="1600" height="893" loading="lazy" decoding="async" alt="苺のケーキを囲む足場の下で、ショベルカーがスポンジを掘り出し、ダンプに積み込んでいる">
     </button>
     <div class="footer-info">
-      <small>© 2026 偽ジオラマ作家. All rights reserved.</small>
+      <small>© 2026 偽ジオラマ. All rights reserved.</small>
       <button id="image-use-button" type="button">画像の利用について</button>
     </div>
   </footer>
@@ -46,7 +46,7 @@
   </dialog>
   <dialog id="about" aria-labelledby="intro">
     <form method="dialog"><button aria-label="閉じる">×</button></form>
-    <img src="./note.webp" alt="" class="banner"><h2 id="intro">この世界について</h2>
+    <img data-src="./note.webp" alt="" class="banner"><h2 id="intro">この世界について</h2>
     <p>料理 × ミニチュア × AI = 偽ジオラマ</p>
     <p>🍟 ポテトを運ぶフォークリフト<br>
        🍕 ピザを引っ張るレッカー車</p>

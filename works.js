@@ -4,6 +4,7 @@ const works = [
     "title": "野生のレモンをロープで回収する。",
     "alt": "小さな作業員がロープで唐揚げの山を登り、先に着いた作業員が頂上のレモンに手を伸ばす",
     "image": "./works/2026-12-19.webp",
+    "preview": "./works/2026-12-19-hero.webp",
     "thumbnail": "./works/2026-12-19-small.webp"
   },
   {

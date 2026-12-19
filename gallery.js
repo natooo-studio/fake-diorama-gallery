@@ -83,7 +83,7 @@ viewer.addEventListener('keydown', event => {
 
 const latest = ordered[0];
 const latestImage = document.querySelector('.latest-photo img');
-latestImage.src = latest.image;
+latestImage.src = latest.preview || latest.image;
 document.querySelector('.latest-heading h2').textContent = latest.displayTitle || latest.title;
 document.querySelector('.latest-expand').onclick = () => showWork(latest);
 
@@ -98,12 +98,17 @@ const cakePhoto = document.querySelector('.cake-photo');
 const cakeImage = cakePhoto.querySelector('img');
 const cakeWork = {
   title: '野生のケーキをショベルカーで掘削する。',
-  image: cakeImage.src,
+  image: './cake.webp',
   alt: cakeImage.alt
 };
 cakePhoto.onclick = () => showWork(cakeWork);
 
-document.querySelector('#about-button').onclick = () => document.querySelector('#about').showModal();
+const about = document.querySelector('#about');
+const aboutBanner = about.querySelector('.banner');
+document.querySelector('#about-button').onclick = () => {
+  if (!aboutBanner.hasAttribute('src')) aboutBanner.src = aboutBanner.dataset.src;
+  about.showModal();
+};
 document.querySelector('#image-use-button').onclick = () => document.querySelector('#image-use').showModal();
 
 for (const dialog of document.querySelectorAll('dialog')) {
@@ -115,19 +120,29 @@ for (const dialog of document.querySelectorAll('dialog')) {
 if (ordered.length > 1) {
   archive.hidden = false;
   document.querySelector('nav a').hidden = false;
+  const archiveImages = new IntersectionObserver((entries, observer) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      const image = entry.target;
+      image.src = image.dataset.src;
+      observer.unobserve(image);
+    }
+  }, { rootMargin: '240px 0px' });
+  const archiveGrid = archive.querySelector('div');
   for (const work of ordered) {
     const button = document.createElement('button');
     const image = document.createElement('img');
-    image.src = work.thumbnail || work.image;
+    image.dataset.src = work.thumbnail || work.image;
     image.alt = work.alt;
-    image.loading = 'lazy';
+    image.decoding = 'async';
     const label = document.createElement('span');
     if (work.date) label.textContent = work.date.replaceAll('-', ' . ');
     else if (work.number) label.textContent = 'No. ' + work.number;
     button.setAttribute('aria-label', work.title);
     button.append(image, label);
     button.onclick = () => showWork(work);
-    archive.querySelector('div').append(button);
+    archiveGrid.append(button);
+    archiveImages.observe(image);
   }
 }
 
